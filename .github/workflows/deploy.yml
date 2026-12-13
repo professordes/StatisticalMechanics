@@ -28,7 +28,9 @@ jobs:
 
       - run: jupyter lite build --contents contents --output-dir dist
 
-      - run: cp landing.html dist/landing.html && touch dist/.nojekyll
+      - run: python generate_catalogue.py
+
+      - run: touch dist/.nojekyll
 
       - uses: actions/configure-pages@v5
 
